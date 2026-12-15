@@ -45,7 +45,12 @@
   .ssylki a b { display:block; font:800 15px/1.2 var(--d); text-transform:uppercase; color:var(--krasny); margin-bottom:4px; }
   .podval { margin-top:clamp(28px,4vw,56px); display:flex; gap:28px; flex-wrap:wrap; font-weight:600; opacity:.85; }
   .podval i { font-style:normal; color:var(--zholty); display:block; font:800 12px/1 var(--d); letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; }
+  .verh { display:flex; flex-direction:column; gap:clamp(20px,2.4vw,36px); }
+  .verh-tekst { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(20px,3vw,56px); align-items:start; }
+  .verh-tekst h2 { margin-bottom:0; }
+  .verh .kadr { width:100%; max-width:100%; max-height:none; }
   @media (max-width:820px) {
+    .verh-tekst { grid-template-columns:1fr; }
     html { scroll-snap-type:none; }
     .dva, .setka, .setka.chetyre, .ssylki { grid-template-columns:1fr; }
     .slayd { min-height:auto; padding-top:64px; padding-bottom:64px; }
@@ -97,15 +102,19 @@
 
 <section class="slayd">
   <span class="nomer">04 / 09</span>
-  <div class="dva">
-    <div>
+  <div class="verh">
+    <div class="verh-tekst">
+      <div>
       <p class="metka">HR</p>
       <h2>Видно, <span>кто читает</span></h2>
+      </div>
+      <div>
       <ul class="spisok">
         <li>Сколько дочитали, кто пришёл на встречу, оценка встречи.</li>
         <li>Решения команды со сроками и ответственными.</li>
         <li>Личные ответы участников HR не видит.</li>
       </ul>
+      </div>
     </div>
     <img class="kadr" src="../pasport/img/che-hr.webp" alt="Панель HR">
   </div>
@@ -113,16 +122,20 @@
 
 <section class="slayd chorny">
   <span class="nomer">05 / 09</span>
-  <div class="dva">
-    <div>
+  <div class="verh">
+    <div class="verh-tekst">
+      <div>
       <p class="metka">Думающая часть</p>
       <h2>Агент ведущего <span>выбирает 3 вопроса</span></h2>
+      </div>
+      <div>
       <ul class="spisok">
         <li>Читает ответы участников без имён и контактов.</li>
         <li>Подбирает к встрече 3 вопроса и объясняет каждый выбор.</li>
         <li>Помнит, что ведущий уже брал, и не повторяется.</li>
         <li>15 тестов агента из 15.</li>
       </ul>
+      </div>
     </div>
     <img class="kadr" src="../pasport/img/p3-40.webp" alt="Агент ведущего выбирает вопросы">
   </div>
@@ -130,16 +143,20 @@
 
 <section class="slayd">
   <span class="nomer">06 / 09</span>
-  <div class="dva">
-    <div>
+  <div class="verh">
+    <div class="verh-tekst">
+      <div>
       <p class="metka">Прод</p>
       <h2>Живёт на сервере, <span>поднимается сам</span></h2>
+      </div>
+      <div>
       <ul class="spisok">
         <li>Hetzner, служба systemd, HTTPS через nginx.</li>
         <li>После падения поднимается через 3 секунды.</li>
         <li>Перезагрузка 19.11: клуб стартовал сам за 11 секунд.</li>
         <li>Бэкап базы перед каждой выкаткой.</li>
       </ul>
+      </div>
     </div>
     <img class="kadr" src="../pasport/img/p4-20.webp" alt="Служба на сервере">
   </div>
