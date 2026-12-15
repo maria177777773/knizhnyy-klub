@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книжный клуб ЧЕ · защита проекта · AI.Цех</title>
+<meta property="og:title" content="Книжный клуб ЧЕ · защита проекта">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4efe6; --ink:#141414; --ink3:#6b6258; --krasny:#c8211b; --zholty:#ffd400; --karta:#fffdf8; --ramka:#e2d8c8;
+    --d:'Unbounded','Arial Black',sans-serif; --t:'Onest',-apple-system,'Segoe UI',Roboto,sans-serif; }
+  * { box-sizing:border-box; }
+  html { scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+  body { margin:0; background:var(--ink); color:var(--ink); font:500 clamp(17px,1.35vw,22px)/1.5 var(--t); -webkit-font-smoothing:antialiased; }
+  .slayd { min-height:100vh; scroll-snap-align:start; padding:clamp(28px,5vw,80px) clamp(20px,6vw,110px); display:flex; flex-direction:column; justify-content:center; position:relative; background:var(--bg); }
+  .slayd.chorny { background:var(--ink); color:#fff; }
+  .slayd.krasny { background:var(--krasny); color:#fff; }
+  .nomer { position:absolute; top:clamp(16px,2.5vw,36px); right:clamp(20px,4vw,60px); font:800 14px/1 var(--d); letter-spacing:.12em; opacity:.5; }
+  .metka { font:800 clamp(12px,1vw,15px)/1 var(--d); letter-spacing:.18em; text-transform:uppercase; color:var(--krasny); margin:0 0 20px; }
+  .chorny .metka, .krasny .metka { color:var(--zholty); }
+  h1 { font:900 clamp(40px,7vw,120px)/.98 var(--d); text-transform:uppercase; letter-spacing:-.02em; margin:0; }
+  h2 { font:800 clamp(28px,3.8vw,62px)/1.05 var(--d); text-transform:uppercase; letter-spacing:-.01em; margin:0 0 clamp(20px,3vw,44px); max-width:20ch; }
+  h1 span, h2 span { color:var(--zholty); }
+  .bez .h2span, .slayd:not(.chorny):not(.krasny) h2 span { color:var(--krasny); }
+  .lid { font-size:clamp(19px,1.8vw,30px); font-weight:600; max-width:34ch; margin:28px 0 0; }
+  .dva { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3vw,48px); align-items:center; }
+  .setka { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.6vw,24px); }
+  .setka.chetyre { grid-template-columns:repeat(2,1fr); }
+  .karta { background:var(--karta); border:2px solid var(--ramka); border-radius:22px; padding:clamp(18px,2vw,30px); }
+  .chorny .karta { background:#1f1f1f; border-color:#333; color:#fff; }
+  .karta b { display:block; font:800 clamp(14px,1.1vw,17px)/1.2 var(--d); text-transform:uppercase; letter-spacing:.04em; color:var(--krasny); margin-bottom:10px; }
+  .chorny .karta b { color:var(--zholty); }
+  .karta p { margin:0; }
+  .cifra { font:900 clamp(40px,5.4vw,92px)/1 var(--d); color:var(--krasny); letter-spacing:-.03em; }
+  .chorny .cifra { color:var(--zholty); }
+  .kadr { width:auto; max-width:100%; max-height:80vh; margin:0 auto; height:auto; border-radius:20px; display:block; box-shadow:0 20px 60px rgba(0,0,0,.18); }
+  ul.spisok { margin:0; padding:0; list-style:none; display:grid; gap:14px; }
+  ul.spisok li { padding-left:34px; position:relative; }
+  ul.spisok li::before { content:"★"; position:absolute; left:0; top:0; color:var(--krasny); }
+  .chorny ul.spisok li::before, .krasny ul.spisok li::before { color:var(--zholty); }
+  .ssylki { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:8px; }
+  .ssylki a { display:block; background:#fff; color:var(--ink); text-decoration:none; border-radius:18px; padding:18px 22px; font-weight:600; }
+  .ssylki a b { display:block; font:800 15px/1.2 var(--d); text-transform:uppercase; color:var(--krasny); margin-bottom:4px; }
+  .podval { margin-top:clamp(28px,4vw,56px); display:flex; gap:28px; flex-wrap:wrap; font-weight:600; opacity:.85; }
+  .podval i { font-style:normal; color:var(--zholty); display:block; font:800 12px/1 var(--d); letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; }
+  @media (max-width:820px) {
+    html { scroll-snap-type:none; }
+    .dva, .setka, .setka.chetyre, .ssylki { grid-template-columns:1fr; }
+    .slayd { min-height:auto; padding-top:64px; padding-bottom:64px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slayd chorny">
+  <span class="nomer">01 / 09</span>
+  <div class="dva">
+    <div>
+      <p class="metka">AI.Цех · защита проекта</p>
+      <h1>Книжный клуб <span>ЧЕ</span></h1>
+      <p class="lid">Первый в России читательский клуб для команд со своей IT-платформой.</p>
+      <div class="podval"><div><i>Автор</i>Мария Варламова</div><div><i>Поток</i>сентябрь-декабрь 2026</div></div>
+    </div>
+    <img class="kadr" src="../pasport/img/che-privet.webp" alt="Че встречает участника">
+  </div>
+</section>
+
+<section class="slayd">
+  <span class="nomer">02 / 09</span>
+  <p class="metka">Боль</p>
+  <h2>Бизнес-книги бросают <span>на середине</span></h2>
+  <div class="setka">
+    <div class="karta"><b>Для кого</b><p>Команды компаний, которые читают бизнес-книги вместе: HR, руководители, отделы.</p></div>
+    <div class="karta"><b>Что ломается</b><p>Книгу дочитывают единицы. Встреча превращается в пересказ, решений нет.</p></div>
+    <div class="karta"><b>Что даёт клуб</b><p>Ведёт главу за главой, готовит встречу по сценарию, показывает HR, кто читает.</p></div>
+  </div>
+</section>
+
+<section class="slayd">
+  <span class="nomer">03 / 09</span>
+  <div class="dva">
+    <div>
+      <p class="metka">Участник</p>
+      <h2>Читает главу, Че <span>задаёт вопросы</span></h2>
+      <ul class="spisok">
+        <li>Вопросы на трёх уровнях глубины, от простого к спорному.</li>
+        <li>Песо за главы, значки и коллекция портретов.</li>
+        <li>Встреча по сценарию с таймером, голосование за следующую книгу.</li>
+        <li>Всё в Telegram-боте и в веб-клубе.</li>
+      </ul>
+    </div>
+    <img class="kadr" src="../pasport/img/che-meet.webp" alt="Встреча клуба">
+  </div>
+</section>
+
+<section class="slayd">
+  <span class="nomer">04 / 09</span>
+  <div class="dva">
+    <div>
+      <p class="metka">HR</p>
+      <h2>Видно, <span>кто читает</span></h2>
+      <ul class="spisok">
+        <li>Сколько дочитали, кто пришёл на встречу, оценка встречи.</li>
+        <li>Решения команды со сроками и ответственными.</li>
+        <li>Личные ответы участников HR не видит.</li>
+      </ul>
+    </div>
+    <img class="kadr" src="../pasport/img/che-hr.webp" alt="Панель HR">
+  </div>
+</section>
+
+<section class="slayd chorny">
+  <span class="nomer">05 / 09</span>
+  <div class="dva">
+    <div>
+      <p class="metka">Думающая часть</p>
+      <h2>Агент ведущего <span>выбирает 3 вопроса</span></h2>
+      <ul class="spisok">
+        <li>Читает ответы участников без имён и контактов.</li>
+        <li>Подбирает к встрече 3 вопроса и объясняет каждый выбор.</li>
+        <li>Помнит, что ведущий уже брал, и не повторяется.</li>
+        <li>15 тестов агента из 15.</li>
+      </ul>
+    </div>
+    <img class="kadr" src="../pasport/img/p3-40.webp" alt="Агент ведущего выбирает вопросы">
+  </div>
+</section>
+
+<section class="slayd">
+  <span class="nomer">06 / 09</span>
+  <div class="dva">
+    <div>
+      <p class="metka">Прод</p>
+      <h2>Живёт на сервере, <span>поднимается сам</span></h2>
+      <ul class="spisok">
+        <li>Hetzner, служба systemd, HTTPS через nginx.</li>
+        <li>После падения поднимается через 3 секунды.</li>
+        <li>Перезагрузка 19.11: клуб стартовал сам за 11 секунд.</li>
+        <li>Бэкап базы перед каждой выкаткой.</li>
+      </ul>
+    </div>
+    <img class="kadr" src="../pasport/img/p4-20.webp" alt="Служба на сервере">
+  </div>
+</section>
+
+<section class="slayd krasny">
+  <span class="nomer">07 / 09</span>
+  <p class="metka">Безопасность</p>
+  <h2>Данные участников <span>под защитой</span></h2>
+  <div class="setka">
+    <div class="karta" style="color:var(--ink)"><b>Логи без ПДн</b><p>Событие одной строкой JSON. Имена, телефоны, почты и Telegram ID логгер вырезает. Поиск по журналу за неделю: 0.</p></div>
+    <div class="karta" style="color:var(--ink)"><b>Секреты</b><p>Ключи в .env на сервере с правами 600. В репозитории только пример, код проверен gitleaks.</p></div>
+    <div class="karta" style="color:var(--ink)"><b>Права людей</b><p>Согласие на ПДн, изоляция клубов разных компаний, удаление данных по просьбе.</p></div>
+  </div>
+</section>
+
+<section class="slayd chorny">
+  <span class="nomer">08 / 09</span>
+  <p class="metka">Цифры</p>
+  <h2>Дёшево и <span>проверено тестами</span></h2>
+  <div class="setka">
+    <div class="karta"><div class="cifra">97/97</div><p>тестов сервера зелёные</p></div>
+    <div class="karta"><div class="cifra">0,1 $</div><p>в неделю: доля клуба на общем сервере</p></div>
+    <div class="karta"><div class="cifra">&lt;1 ¢</div><p>в неделю на агента ведущего</p></div>
+  </div>
+</section>
+
+<section class="slayd krasny">
+  <span class="nomer">09 / 09</span>
+  <p class="metka">Дальше</p>
+  <h2>Переезд в РФ и <span>первые компании</span></h2>
+  <ul class="spisok" style="margin-bottom:32px">
+    <li>Для корпоративных клиентов клуб переезжает на российский сервер по 152-ФЗ.</li>
+    <li>Агент ведущего выходит из тестового клуба в живые.</li>
+  </ul>
+  <div class="ssylki">
+    <a href="https://club-che.65-109-15-252.sslip.io/" target="_blank" rel="noopener"><b>Клуб</b>club-che.65-109-15-252.sslip.io</a>
+    <a href="https://t.me/club_che_bot" target="_blank" rel="noopener"><b>Бот</b>t.me/club_che_bot</a>
+    <a href="https://github.com/maria177777773/catalyst-bookclub-code" target="_blank" rel="noopener"><b>Код</b>github.com/maria177777773/catalyst-bookclub-code</a>
+    <a href="https://maria177777773.github.io/knizhnyy-klub/pasport/" target="_blank" rel="noopener"><b>Паспорт проекта</b>maria177777773.github.io/knizhnyy-klub/pasport</a>
+  </div>
+</section>
+
+<script>
+  const s=[...document.querySelectorAll('.slayd')];
+  addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowRight','PageDown',' ','ArrowUp','ArrowLeft','PageUp'].includes(e.key))return;
+    e.preventDefault();
+    const y=scrollY+innerHeight/3; let i=s.findIndex(x=>x.offsetTop+x.offsetHeight>y);
+    i+= ['ArrowUp','ArrowLeft','PageUp'].includes(e.key)?-1:1;
+    s[Math.max(0,Math.min(s.length-1,i))].scrollIntoView({behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
