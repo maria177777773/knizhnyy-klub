@@ -203,11 +203,11 @@
 
   .slushat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
   .slushat .karta { background: var(--karta); border: 2px solid var(--chorny); border-radius: 18px; padding: 26px 26px 22px; }
-  .slushat h3 { font-family: var(--display); font-size: 26px; text-transform: uppercase; margin: 0 0 6px; }
+  .slushat h3 { font-family: var(--display); font-size: 26px; text-transform: uppercase; margin: 0 0 6px; color: var(--krasny); }
   .slushat .podpis { color: var(--ink3); font-size: 17px; margin: 0 0 18px; }
   .trek { margin: 0 0 16px; }
   .trek p { margin: 0 0 6px; font-size: 17px; }
-  .trek p b { font-weight: 600; }
+  .trek p b { font-weight: 600; color: var(--krasny); }
   .trek p i { color: var(--ink3); font-style: normal; }
   .trek audio { width: 100%; height: 44px; }
   @media (max-width: 1100px) { .slushat { grid-template-columns: 1fr; } }
@@ -299,7 +299,7 @@
 
 <section id="poslushat">
   <div class="shirina">
-    <div class="zagolovok-sekcii"><h2>Послушать</h2></div>
+    <div class="zagolovok-sekcii"><h2 style="color:var(--krasny)">Послушать</h2></div>
     <p class="pod-zagolovkom">Клуб звучит: Че говорит голосом, книги можно слушать прямо в приложении.</p>
     <div class="slushat">
       <div class="karta">
