@@ -242,7 +242,7 @@
         <div class="oblozhka-stroki">
           <div><b>Участник</b><span>Мария Варламова</span></div>
           <div><b>Поток</b><span>сентябрь-ноябрь 2026</span></div>
-          <div><b>Практики</b><span>1 и 2 закрыты</span></div>
+          <div><b>Практики</b><span>1-4 готовы</span></div>
         </div>
       </div>
       <img class="plakat" src="img/plakaty/p5v.webp" width="1200" height="510" fetchpriority="high" alt="Плакат клуба: карта банка клуба ЧЕ">
@@ -401,7 +401,7 @@ Lean Coffee: 7 тем по 7 минут
     <div class="shagi">
       <div class="shag gotov"><span class="shag-num">1</span><span class="shag-tekst">Стиль и имя клуба</span><span class="shag-status">сделано</span></div>
       <div class="shag gotov"><span class="shag-num">2</span><span class="shag-tekst">Видимая часть: прототип участника и HR</span><span class="shag-status">сделано</span></div>
-      <div class="shag seychas"><span class="shag-num">3</span><span class="shag-tekst">Думающая часть: вопросы по прочитанному, подбор книг</span><span class="shag-status">здесь я сейчас</span></div>
+      <div class="shag gotov"><span class="shag-num">3</span><span class="shag-tekst">Думающая часть: вопросы по прочитанному, подбор книг</span><span class="shag-status">сделано</span></div>
       <div class="shag"><span class="shag-num">4</span><span class="shag-tekst">Боевой каркас: база, вход через Telegram, таймер по вебсокету</span><span class="shag-status">дальше</span></div>
       <div class="shag"><span class="shag-num">5</span><span class="shag-tekst">Сервер в России и автоподъём</span><span class="shag-status">дальше</span></div>
       <div class="shag"><span class="shag-num">6</span><span class="shag-tekst">Пилот: живой клуб, три встречи, отчёт HR</span><span class="shag-status">дальше</span></div>
@@ -729,14 +729,57 @@ Lean Coffee: 7 тем по 7 минут
   </div>
 </section>
 
+<section id="r3">
+  <div class="shirina">
+    <div class="zagolovok-sekcii"><span class="nomer-sekcii">3</span><h2>Думающая часть</h2></div>
+    <p class="pod-zagolovkom">Блок 4. Агент ведущего: получает главу и заметки клуба, решает, какие 3 вопроса поднять на встрече, и объясняет выбор.</p>
+
+    <div class="karta"><p class="imya">Одной фразой</p>
+    <p><b>Получает</b> главу книги, банк вопросов к ней и заметки участников без имён. <b>Решает</b>, какие 3 вопроса сильнее всего попадут в сомнения и идеи этого клуба. <b>Делает</b> подборку для ведущего с объяснением «почему» к каждому вопросу.</p></div>
+    <figure style="margin:20px 0 0"><img src="img/p3-25.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Карточка агента ведущего" style="width:100%;height:auto;border-radius:16px;display:block"><figcaption class="ulika-podpis">Кабинет ведущего: выбираю главу и запускаю агента</figcaption></figure>
+    <figure style="margin:20px 0 0"><img src="img/p3-40.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Три вопроса от агента с объяснением" style="width:100%;height:auto;border-radius:16px;display:block"><figcaption class="ulika-podpis">Через 5 секунд: 3 вопроса и «почему» к каждому, по заметкам клуба</figcaption></figure>
+
+    <div class="setka dva" style="margin-top:20px">
+      <div class="karta"><p class="imya">Память</p>
+      <p>Каждый выбор агент пишет в базу клуба (таблица <code>lead_picks</code>). В следующий раз он видит, что уже предлагал, и не повторяется. Два прогона одной главы подряд: 6 разных вопросов, совпадений 0.</p></div>
+      <div class="karta"><p class="imya">Внешние системы</p>
+      <p>Языковая модель Claude через OpenRouter API: около 5 секунд и около 0,05 цента за выбор. Telegram Bot API: подборка уходит ведущему в личные сообщения (в тестовом клубе выключено).</p></div>
+    </div>
+    <div class="karta" style="margin-top:20px"><p class="imya">Ломала специально: где ошибается и как ловлю</p>
+      <ul>
+        <li>Имена, телефоны, почты и Telegram ID вырезаются из заметок до отправки в модель. Тест это проверяет.</li>
+        <li>Модель ответила не по формату или придумала вопрос не из банка: сервер отбрасывает ответ, пишет ошибку в журнал, ведущему показывает понятное сообщение.</li>
+        <li>Сеть упала или OpenRouter вернул ошибку: агент не падает, память не портится.</li>
+        <li>Каждый вызов пишется в журнал строкой JSON: глава, время, токены, без текста заметок.</li>
+        <li>Откат одной командой выключает агента, клуб работает как раньше.</li>
+      </ul></div>
+    <figure style="margin:20px 0 0"><img src="img/p3-70.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Прогон тестов агента" style="width:100%;height:auto;border-radius:16px;display:block"><figcaption class="ulika-podpis">15 тестов агента из 15, всего на сервере 97 из 97</figcaption></figure>
+    <p class="ulika-podpis" style="margin-top:16px">Запись экрана, 1,5 мин: <a href="https://cdn.kp-catalyst.ru/previews/ai-ceh-video-2026-12-15/praktika-3-dumayushchaya-chast.mp4" target="_blank" rel="noopener">смотреть</a></p>
+  </div>
+</section>
+
+<section id="r4">
+  <div class="shirina">
+    <div class="zagolovok-sekcii"><span class="nomer-sekcii">4</span><h2>Жизнь на сервере</h2></div>
+    <p class="pod-zagolovkom">Блок 5. Клуб и бот живут на сервере и работают, когда ноутбук закрыт.</p>
+    <div class="setka dva">
+      <div class="karta"><p class="imya">Где и как</p>
+      <p>Hetzner, Ubuntu. Клуб: Bun + Hono, бот grammY, база PGlite, снаружи nginx с HTTPS. Служба systemd <code>klub-che</code>, секреты в <code>.env</code> с правами 600, бэкап базы перед каждой выкаткой.</p></div>
+      <div class="karta"><p class="imya">Поднимается сам</p>
+      <p><code>WantedBy=multi-user.target</code> запускает клуб при старте сервера, <code>Restart=always</code> поднимает через 3 секунды после падения. Перезагрузка 19.11: клуб стартовал сам через 11 секунд.</p></div>
+    </div>
+    <figure style="margin:20px 0 0"><img src="img/p4-20.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Статус службы на сервере" style="width:100%;height:auto;border-radius:16px;display:block"><figcaption class="ulika-podpis">Сервер работает 26 дней, служба enabled и active</figcaption></figure>
+    <figure style="margin:20px 0 0"><img src="img/p4-50.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Клуб после перезапуска" style="width:100%;height:auto;border-radius:16px;display:block"><figcaption class="ulika-podpis">После перезапуска клуб открывается, данные на месте</figcaption></figure>
+    <div class="karta" style="margin-top:20px"><p class="imya">Сколько стоит</p>
+    <p>Сервер около 11,5 $ в месяц, около 2,7 $ в неделю. Он общий, клубу достаётся около 4% памяти: около 0,1 $ в неделю.</p></div>
+    <p class="ulika-podpis" style="margin-top:16px">Запись экрана, 1 мин: <a href="https://cdn.kp-catalyst.ru/previews/ai-ceh-video-2026-12-15/praktika-4-server.mp4" target="_blank" rel="noopener">смотреть</a> · Клуб: <a href="https://club-che.65-109-15-252.sslip.io/" target="_blank" rel="noopener">club-che.65-109-15-252.sslip.io</a> · Код: <a href="https://github.com/maria177777773/catalyst-bookclub-code" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
 <section id="dalshe">
   <div class="shirina">
     <div class="zagolovok-sekcii"><h2>Заполню дальше</h2></div>
     <div class="setka tri">
-      <div class="karta"><p class="imya">Раздел 3 · блок 4</p><p>Думающая часть: решения агента,
-      память, внешняя связь, где он ошибается.</p><p class="zhdyot">позже</p></div>
-      <div class="karta"><p class="imya">Раздел 4 · блок 5</p><p>Жизнь на сервере: развёртывание,
-      автоподъём, первые живые пользователи.</p><p class="zhdyot">позже</p></div>
       <div class="karta"><p class="imya">Раздел 5 · блок 8</p><p>Прод и защита: логи, секреты,
       стоимость недели, презентация.</p><p class="zhdyot">позже</p></div>
     </div>
