@@ -200,6 +200,18 @@
   .podval p { margin: 0 0 10px; font-size: 17px; max-width: 70ch; }
   .podval b { color: #fff; }
 
+
+  .slushat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+  .slushat .karta { background: var(--karta); border: 2px solid var(--chorny); border-radius: 18px; padding: 26px 26px 22px; }
+  .slushat h3 { font-family: var(--display); font-size: 26px; text-transform: uppercase; margin: 0 0 6px; }
+  .slushat .podpis { color: var(--ink3); font-size: 17px; margin: 0 0 18px; }
+  .trek { margin: 0 0 16px; }
+  .trek p { margin: 0 0 6px; font-size: 17px; }
+  .trek p b { font-weight: 600; }
+  .trek p i { color: var(--ink3); font-style: normal; }
+  .trek audio { width: 100%; height: 44px; }
+  @media (max-width: 1100px) { .slushat { grid-template-columns: 1fr; } }
+
   @media (max-width: 1100px) {
     .cifry, .telefony { grid-template-columns: repeat(2, 1fr); }
     .plakaty, .ssylki, .puzyri { grid-template-columns: repeat(2, 1fr); }
@@ -279,6 +291,38 @@
         <div class="puzyr" style="margin-top:38px">Читатели всех отделов, соединяйтесь</div>
         <div class="puzyr krasny" style="margin-top:38px">Вся власть читателям</div>
         <div class="puzyr zholty" style="margin-top:38px">Песо за главу. Курс стабильный</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="poslushat">
+  <div class="shirina">
+    <div class="zagolovok-sekcii"><h2>Послушать</h2></div>
+    <p class="pod-zagolovkom">Клуб звучит: Че говорит голосом, книги можно слушать прямо в приложении.</p>
+    <div class="slushat">
+      <div class="karta">
+        <h3>Приветствие Че</h3>
+        <p class="podpis">Звучит на первом входе в клуб</p>
+<div class="trek"><p><b>Приветствие</b></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che-privet.mp3"></audio></div>
+      </div>
+      <div class="karta">
+        <h3>Фразы Че</h3>
+        <p class="podpis">Только по-испански, перевод напечатан на плакате</p>
+<div class="trek"><p><b>¡Hola, compañero!</b> <i>Привет, товарищ! Добро пожаловать в клуб</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che/hola.mp3"></audio></div>
+<div class="trek"><p><b>¿Qué lees?</b> <i>Че читаешь? Рассказывай</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che/que-lees.mp3"></audio></div>
+<div class="trek"><p><b>¡Desafío aceptado!</b> <i>Вызов принят! Погнали на полную</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che/desafio.mp3"></audio></div>
+<div class="trek"><p><b>¡Una página más!</b> <i>Ещё страницу! Только одну</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che/pagina.mp3"></audio></div>
+<div class="trek"><p><b>¡Muy bien, compañero!</b> <i>Молодец, товарищ! Вот так</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che/muy-bien.mp3"></audio></div>
+<div class="trek"><p><b>¡Venceremos!</b> <i>Мы победим! Страница за страницей</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/che/venceremos.mp3"></audio></div>
+      </div>
+      <div class="karta">
+        <h3>Аудиокниги клуба</h3>
+        <p class="podpis">Раздел «Слушать» в приложении</p>
+<div class="trek"><p><b>Человек в футляре</b> <i>Чехов · часть 1</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/futlyar-01.mp3"></audio></div>
+<div class="trek"><p><b>Премудрый пескарь</b> <i>Салтыков-Щедрин · целиком</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/peskar.mp3"></audio></div>
+<div class="trek"><p><b>Как один мужик двух генералов прокормил</b> <i>Салтыков-Щедрин · целиком</i></p><audio controls preload="none" src="https://cdn.kp-catalyst.ru/previews/knizhnyy-klub-audio/generaly.mp3"></audio></div>
       </div>
     </div>
   </div>
